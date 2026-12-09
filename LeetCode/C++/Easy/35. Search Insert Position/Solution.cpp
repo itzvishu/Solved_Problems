@@ -1,24 +1,28 @@
 class Solution {
 public:
     int searchInsert(vector<int>& nums, int target) {
-        int n=nums.size();
-        int start=0;
-        int end =n-1;
-        int index=n;
-        while(start<=end){
-            int mid= start +(end-start)/2;
-            if(nums[mid]==target){
-                return mid;
-            }
-            else if(nums[mid]<target){
-                start=mid+1;
-               // index= mid; 
-            }
-            else {
-                end=mid-1;
-                index= mid;
-            }
+        int s=0;
+        int e=nums.size()-1;
+        int pos=nums.size();
+        if(target<nums[0]){
+            pos=0;
         }
-        return index;
+        while(s<=e){
+            int m=s+(e-s)/2;
+            
+            if (nums[m]==target){
+                return m;
+            }
+            else if(nums[m]>target){
+            e=m-1;
+            pos=m;
+        }
+        else{
+            s=m+1;
+
+        }
+        }
+        return pos;
+
     }
 };
