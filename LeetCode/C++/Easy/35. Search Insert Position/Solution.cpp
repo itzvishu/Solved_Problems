@@ -4,9 +4,7 @@ public:
         int s=0;
         int e=nums.size()-1;
         int pos=nums.size();
-        if(target<nums[0]){
-            pos=0;
-        }
+        
         while(s<=e){
             int m=s+(e-s)/2;
             
