@@ -36,8 +36,10 @@ public:
                 count[s[i]-'a']++;
         }
 
+        //increasing the count of letters how many time they come in string s if come only one time the count of that character will be 1 
+
         for (int i=0;i<n;i++){
-                if(count[s[i]-'a']==1){
+                if(count[s[i]-'a']==1){//the letter whose count is 1 means it occured in string ony one it is called answer bcz it will be first character to be unique
                     return i;
                     break;
                 }
